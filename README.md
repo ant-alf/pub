@@ -6,6 +6,7 @@ Sei ingredienti fotorealistici separati e una demo che permette di scomporre il 
 
 ```text
 panino-demo/
+├── index.html
 ├── assets/
 │   └── ingredienti/
 │       ├── 01-pane-superiore.png
@@ -16,7 +17,6 @@ panino-demo/
 │       ├── 06-pane-inferiore.png
 │       └── manifest.json
 ├── codice/
-│   ├── index.html
 │   ├── stile.css
 │   ├── panino.js
 │   └── inspect_png.py
@@ -43,9 +43,17 @@ Dal terminale, nella cartella `panino-demo`:
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Aprire `http://127.0.0.1:8765/codice/` nel browser. Servire tutta la cartella `panino-demo`, così il codice può caricare le immagini nella cartella sorella `assets`.
+Aprire `http://127.0.0.1:8765/` nel browser. Servire tutta la cartella `panino-demo`, che contiene `index.html`, `codice` e `assets`.
 
 Non occorrono pacchetti, installazioni o compilazione. La demo carica il manifest tramite HTTP e quindi richiede il server locale; l'apertura diretta con `file://` non è supportata.
+
+## Percorsi e pubblicazione
+
+La cartella pubblicata deve contenere `index.html`, `codice/` e `assets/` allo stesso livello, mantenendo nomi e maiuscole esatti. Caricare tutti questi file nel repository.
+
+L'HTML carica `./codice/stile.css` e `./codice/panino.js`. Lo script risolve manifest e immagini relativamente alla propria posizione: `../assets/ingredienti/`. Questo permette di caricarli anche quando il sito è servito sotto un prefisso come `/nome-repository/`.
+
+Se il repository contiene direttamente il contenuto di `panino-demo`, l'homepage è alla radice del sito. Se invece contiene la cartella `panino-demo` intera, l'homepage si trova sotto `/panino-demo/`, a meno di pubblicare quella cartella come radice tramite il workflow di deploy.
 
 ## Interazione
 

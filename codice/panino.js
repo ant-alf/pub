@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  // Resolve assets from this script, including when Pages serves the site under /repository/.
+  const ingredientBase = new URL('../assets/ingredienti/', document.currentScript.src);
   const root = document.getElementById('panino');
   const stage = document.getElementById('strati');
   const list = document.getElementById('ingredient-list');
@@ -61,13 +63,13 @@
 
   async function load() {
     try {
-      const response = await fetch('../assets/ingredienti/manifest.json');
+      const response = await fetch(new URL('manifest.json', ingredientBase));
       if (!response.ok) throw new Error('Manifest non disponibile');
       const manifest = await response.json();
       parts = await Promise.all(manifest.ingredients.map(async (asset, index) => {
         const [name] = descriptions[asset.key];
         const image = new Image();
-        image.src = `../assets/ingredienti/${asset.filename}`;
+        image.src = new URL(asset.filename, ingredientBase).href;
         image.alt = '';
         image.draggable = false;
         await image.decode();
@@ -117,7 +119,7 @@
     } catch (failure) {
       console.error(failure);
       error.hidden = false;
-      error.textContent = 'Impossibile caricare gli ingredienti. Apri questa demo tramite il server locale indicato nel README.';
+      error.textContent = 'Impossibile caricare gli ingredienti. Controlla che la cartella assets sia stata pubblicata insieme al sito, oppure avvia il server locale indicato nel README.';
       label.textContent = 'Ingredienti non disponibili';
     }
   }
