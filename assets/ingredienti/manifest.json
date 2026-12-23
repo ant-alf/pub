@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "ingredients": [
+    {
+      "key": "01-pane-superiore",
+      "filename": "01-pane-superiore.png",
+      "width": 1536,
+      "height": 1024,
+      "bounds": [
+        149,
+        166,
+        1388,
+        848
+      ]
+    },
+    {
+      "key": "02-lattuga",
+      "filename": "02-lattuga.png",
+      "width": 1536,
+      "height": 1024,
+      "bounds": [
+        73,
+        322,
+        1462,
+        799
+      ]
+    },
+    {
+      "key": "03-pomodoro",
+      "filename": "03-pomodoro.png",
+      "width": 1536,
+      "height": 1024,
+      "bounds": [
+        65,
+        407,
+        1466,
+        712
+      ]
+    },
+    {
+      "key": "04-cheddar",
+      "filename": "04-cheddar.png",
+      "width": 1536,
+      "height": 1024,
+      "bounds": [
+        23,
+        348,
+        1511,
+        746
+      ]
+    },
+    {
+      "key": "05-manzo",
+      "filename": "05-manzo.png",
+      "width": 1536,
+      "height": 1024,
+      "bounds": [
+        58,
+        320,
+        1462,
+        819
+      ]
+    },
+    {
+      "key": "06-pane-inferiore",
+      "filename": "06-pane-inferiore.png",
+      "width": 1536,
+      "height": 1024,
+      "bounds": [
+        85,
+        373,
+        1450,
+        762
+      ]
+    }
+  ]
+}

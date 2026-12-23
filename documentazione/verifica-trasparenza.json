@@ -1,0 +1,200 @@
+[
+  {
+    "file": "panino-demo/assets/ingredienti/01-pane-superiore.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2295947,
+    "transparent_percent": 57.29,
+    "alpha_bounds": {
+      "0": [
+        0,
+        19,
+        1525,
+        1023
+      ],
+      "16": [
+        149,
+        166,
+        1388,
+        848
+      ],
+      "128": [
+        150,
+        167,
+        1387,
+        848
+      ],
+      "240": [
+        151,
+        168,
+        1386,
+        847
+      ]
+    }
+  },
+  {
+    "file": "panino-demo/assets/ingredienti/02-lattuga.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1828162,
+    "transparent_percent": 66.92,
+    "alpha_bounds": {
+      "0": [
+        0,
+        39,
+        1507,
+        1023
+      ],
+      "16": [
+        73,
+        322,
+        1462,
+        799
+      ],
+      "128": [
+        74,
+        323,
+        1461,
+        799
+      ],
+      "240": [
+        75,
+        324,
+        1460,
+        798
+      ]
+    }
+  },
+  {
+    "file": "panino-demo/assets/ingredienti/03-pomodoro.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1523057,
+    "transparent_percent": 76.06,
+    "alpha_bounds": {
+      "0": [
+        63,
+        22,
+        1479,
+        999
+      ],
+      "16": [
+        65,
+        407,
+        1466,
+        712
+      ],
+      "128": [
+        66,
+        408,
+        1465,
+        711
+      ],
+      "240": [
+        67,
+        409,
+        1464,
+        710
+      ]
+    }
+  },
+  {
+    "file": "panino-demo/assets/ingredienti/04-cheddar.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1326566,
+    "transparent_percent": 79.11,
+    "alpha_bounds": {
+      "0": [
+        17,
+        28,
+        1514,
+        966
+      ],
+      "16": [
+        23,
+        348,
+        1511,
+        746
+      ],
+      "128": [
+        24,
+        349,
+        1511,
+        746
+      ],
+      "240": [
+        24,
+        350,
+        1510,
+        745
+      ]
+    }
+  },
+  {
+    "file": "panino-demo/assets/ingredienti/05-manzo.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2046365,
+    "transparent_percent": 62.86,
+    "alpha_bounds": {
+      "0": [
+        47,
+        100,
+        1469,
+        989
+      ],
+      "16": [
+        58,
+        320,
+        1462,
+        819
+      ],
+      "128": [
+        59,
+        321,
+        1461,
+        819
+      ],
+      "240": [
+        60,
+        322,
+        1460,
+        818
+      ]
+    }
+  },
+  {
+    "file": "panino-demo/assets/ingredienti/06-pane-inferiore.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1683327,
+    "transparent_percent": 70.82,
+    "alpha_bounds": {
+      "0": [
+        0,
+        49,
+        1497,
+        999
+      ],
+      "16": [
+        85,
+        373,
+        1450,
+        762
+      ],
+      "128": [
+        86,
+        374,
+        1449,
+        761
+      ],
+      "240": [
+        87,
+        376,
+        1448,
+        760
+      ]
+    }
+  }
+]

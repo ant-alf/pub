@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Il Classico — Ingredienti da scoprire</title>
+  <link rel="stylesheet" href="stile.css">
+  <script src="panino.js" defer></script>
+</head>
+<body>
+  <main class="showcase" id="panino">
+    <header class="intro">
+      <p class="eyebrow">DENTRO OGNI MORSO</p>
+      <h1>Il Classico<span>.</span></h1>
+      <p class="subtitle">Ogni ingrediente, in primo piano.</p>
+    </header>
+    <div class="layout">
+      <section class="visual" aria-label="Panino interattivo">
+        <div class="view-controls">
+          <button type="button" class="toggle" id="toggle" aria-expanded="false" aria-controls="strati" disabled>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 7 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 17l9 5 9-5"/></svg>
+            <span>Scomponi il panino</span>
+          </button>
+          <p class="view-label" id="view-label" aria-live="polite">Caricamento ingredienti…</p>
+        </div>
+        <div class="stage" id="strati" role="group" aria-label="Strati del panino"></div>
+      </section>
+      <aside class="ingredients" aria-label="Esplora gli ingredienti">
+        <p class="eyebrow">SEI STRATI DA SCOPRIRE</p>
+        <div class="ingredient-list" id="ingredient-list"></div>
+        <div class="detail" aria-live="polite" aria-atomic="true">
+          <p class="detail-kicker">IL PANINO</p>
+          <h2 id="detail-title">Un classico, da vicino.</h2>
+          <p id="detail-copy">Tocca un ingrediente per metterlo in evidenza e scoprirne i dettagli.</p>
+        </div>
+      </aside>
+    </div>
+    <p class="load-error" id="load-error" role="alert" hidden></p>
+  </main>
+  <noscript>Attiva JavaScript per esplorare gli ingredienti del panino.</noscript>
+</body>
+</html>
