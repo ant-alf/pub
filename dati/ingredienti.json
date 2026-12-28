@@ -1,0 +1,68 @@
+[
+  {
+    "id": "pane-superiore",
+    "name": "Brioche al sesamo",
+    "description": "La calotta dorata e soffice, con semi di sesamo sulla superficie.",
+    "filename": "pane-superiore.png",
+    "width": 1536,
+    "height": 1024,
+    "bounds": [149, 166, 1388, 848],
+    "displayWidth": 340,
+    "stackAdvance": 130
+  },
+  {
+    "id": "lattuga",
+    "name": "Lattuga",
+    "description": "La foglia croccante e le sue venature, per una nota fresca a ogni morso.",
+    "filename": "lattuga.png",
+    "width": 1536,
+    "height": 1024,
+    "bounds": [73, 322, 1462, 799],
+    "displayWidth": 360,
+    "stackAdvance": 25
+  },
+  {
+    "id": "pomodoro",
+    "name": "Pomodoro",
+    "description": "Due fette di pomodoro: polpa, semi e consistenza si distinguono da vicino.",
+    "filename": "pomodoro.png",
+    "width": 1536,
+    "height": 1024,
+    "bounds": [65, 407, 1466, 712],
+    "displayWidth": 340,
+    "stackAdvance": 20
+  },
+  {
+    "id": "cheddar",
+    "name": "Cheddar",
+    "description": "Una fetta di cheddar, con i bordi morbidi che accompagnano il manzo.",
+    "filename": "cheddar.png",
+    "width": 1536,
+    "height": 1024,
+    "bounds": [23, 348, 1511, 746],
+    "displayWidth": 360,
+    "stackAdvance": 19
+  },
+  {
+    "id": "manzo",
+    "name": "Manzo alla griglia",
+    "description": "Un hamburger di manzo dalla superficie rosolata, con i segni della griglia.",
+    "filename": "manzo.png",
+    "width": 1536,
+    "height": 1024,
+    "bounds": [58, 320, 1462, 819],
+    "displayWidth": 340,
+    "stackAdvance": 56
+  },
+  {
+    "id": "pane-inferiore",
+    "name": "Base di brioche",
+    "description": "La mollica porosa e leggermente tostata sulla base del panino.",
+    "filename": "pane-inferiore.png",
+    "width": 1536,
+    "height": 1024,
+    "bounds": [85, 373, 1450, 762],
+    "displayWidth": 340,
+    "stackAdvance": 65
+  }
+]

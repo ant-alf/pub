@@ -1,70 +1,120 @@
-# Panino dimostrativo — Il Classico
+# Menù interattivo
 
-Sei ingredienti fotorealistici separati e una demo che permette di scomporre il panino e selezionare ogni strato.
+La pagina iniziale mostra le categorie. **Panini** apre l'elenco di **Il Classico** e **Il Classico 2**. I due prodotti hanno inizialmente la stessa composizione, ma ID, oggetti e liste di strati indipendenti. Ogni dettaglio permette di scomporre il panino, selezionare un ingrediente e ricomporlo.
 
-## Cartelle
+I collegamenti in alto riportano direttamente alle categorie o all'elenco. Sono supportati anche avanti/indietro del browser e i link diretti ai prodotti. Entrando in un prodotto, il suo stato di visualizzazione riparte dalla vista intera.
+
+## Struttura
 
 ```text
 panino-demo/
-├── index.html
-├── assets/
-│   └── ingredienti/
-│       ├── 01-pane-superiore.png
-│       ├── 02-lattuga.png
-│       ├── 03-pomodoro.png
-│       ├── 04-cheddar.png
-│       ├── 05-manzo.png
-│       ├── 06-pane-inferiore.png
-│       └── manifest.json
+├── index.html                     # Struttura comune della pagina
+├── dati/
+│   ├── categorie.json             # Categorie del menù
+│   ├── panini.json                # Prodotti e rispettive composizioni
+│   └── ingredienti.json           # Catalogo ingredienti, immagini e geometria
+├── assets/ingredienti/            # PNG separati dal codice
 ├── codice/
+│   ├── app.js                     # Caricamento e cambio vista
+│   ├── navigazione.js             # Route basate su hash
+│   ├── catalogo.js                # Validazione e risoluzione dei riferimenti
 │   ├── stile.css
-│   ├── panino.js
-│   └── inspect_png.py
-└── documentazione/
-    ├── generazione.json
-    └── verifica-trasparenza.json
+│   ├── componenti/
+│   │   ├── dom.js                # Elementi comuni
+│   │   ├── menu.js               # Categorie, schede prodotto e percorso
+│   │   ├── prodotto.js           # Dettaglio interattivo riutilizzabile
+│   │   ├── strati.js             # Immagini e strati per schede e dettaglio
+│   │   └── geometria.js          # Posizionamento di un numero qualsiasi di strati
+│   └── inspect_png.py            # Ispezione dei PNG, senza modificarli
+├── test/catalogo.test.js
+└── documentazione/               # Prompt e verifiche precedenti
 ```
 
-## Immagini
+Il precedente `assets/ingredienti/manifest.json` è stato trasferito e arricchito in `dati/ingredienti.json`: dimensioni e ritagli hanno un'unica fonte. Il precedente `codice/panino.js` è stato sostituito dai moduli sopra elencati.
 
-I sei file sono PNG RGBA da 1536 × 1024 pixel con sfondo trasparente, generati con lo strumento integrato ImageGen. Sono immagini dimostrative generate con AI; non raffigurano un prodotto reale della paninoteca.
+## Aggiungere o modificare un panino
 
-Gli originali selezionati sono copiati senza ricompressione o modifica dei pixel. `manifest.json` descrive dimensioni e ingombro visibile di ciascun ingrediente. La demo allinea le immagini usando questi valori: il margine trasparente della sorgente non modifica la posizione dello strato.
+Modificare soltanto `dati/panini.json`. Ogni oggetto contiene:
 
-Prospettiva e luce sono state avvicinate con una rifinitura degli ingredienti. La generazione di immagini separate non garantisce una corrispondenza geometrica perfetta: la composizione è un test visivo da valutare prima di estenderlo a un menu completo.
+- `id`: identificativo univoco e stabile, con lettere minuscole, numeri e trattini.
+- `categoryId`: riferimento a una categoria esistente.
+- `name` e `description`: testi mostrati nell'elenco e nel dettaglio.
+- `ingredients`: lista ordinata degli strati, dall'alto verso il basso.
 
-I prompt iniziali e quelli di rifinitura sono salvati per esteso in `documentazione/generazione.json`.
+Esempio di un nuovo prodotto con ingredienti già disponibili:
 
-## Aprire la demo
+```json
+{
+  "id": "il-semplice",
+  "categoryId": "panini",
+  "name": "Il Semplice",
+  "description": "Brioche al sesamo e manzo alla griglia.",
+  "ingredients": [
+    { "id": "calotta", "ingredientId": "pane-superiore" },
+    { "id": "hamburger", "ingredientId": "manzo" },
+    { "id": "base", "ingredientId": "pane-inferiore" }
+  ]
+}
+```
 
-Dal terminale, nella cartella `panino-demo`:
+Inserendo questo oggetto nella lista, appare automaticamente una nuova scheda selezionabile con il proprio dettaglio. Rimuovere, riordinare o aggiungere voci nella lista di un prodotto cambia solo quel prodotto.
+
+L'`id` dello strato deve essere univoco **all'interno del panino**. È distinto da `ingredientId`: per inserire due fette di cheddar, usare due strati con ID diversi e lo stesso `ingredientId: "cheddar"`. Se serve regolare soltanto uno specifico panino, uno strato può anche dichiarare `displayWidth` e `stackAdvance` come valori personalizzati.
+
+## Catalogo degli ingredienti
+
+`dati/ingredienti.json` contiene, per ogni ingrediente:
+
+- `id`, `name`, `description`;
+- `filename`, relativo alla cartella `assets/ingredienti/`;
+- `width` e `height`, dimensioni del PNG;
+- `bounds`, il rettangolo visibile `[sinistra, alto, destra, basso]` con coordinate finali incluse;
+- `displayWidth`, larghezza nello spazio di composizione da 400 unità;
+- `stackAdvance`, distanza verticale dal suo inizio all'inizio dello strato successivo, nella vista intera.
+
+La vista scomposta ricava automaticamente altezza e distanza tra gli strati dalle immagini. Il numero di ingredienti non è fissato nel codice.
+
+Per un nuovo ingrediente, salvare la sua immagine in `assets/ingredienti/`, aggiungere il relativo oggetto al catalogo e referenziarlo nel panino desiderato. Le immagini di bacon e uovo già presenti restano disponibili come file: per usarle, aggiungere prima le loro definizioni al catalogo.
+
+Le definizioni nel catalogo sono comuni a tutti i prodotti che le referenziano: cambiare il nome o l'immagine del cheddar nel catalogo aggiorna tutte le sue occorrenze. Per una variante esclusiva, aggiungere un nuovo ingrediente con un altro ID. Le composizioni dei singoli panini sono invece sempre indipendenti. Il caricatore rende i dati originali immutabili e fornisce a ogni componente una copia della composizione risolta.
+
+## Avvio locale
+
+Dalla cartella `panino-demo`:
 
 ```sh
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Aprire `http://127.0.0.1:8765/` nel browser. Servire tutta la cartella `panino-demo`, che contiene `index.html`, `codice` e `assets`.
+Aprire `http://127.0.0.1:8765/`. Non sono necessarie dipendenze o compilazione. Occorre un server HTTP per caricare i moduli e i JSON; `file://` non è supportato.
 
-Non occorrono pacchetti, installazioni o compilazione. La demo carica il manifest tramite HTTP e quindi richiede il server locale; l'apertura diretta con `file://` non è supportata.
+## Pubblicazione su GitHub Pages
 
-## Percorsi e pubblicazione
+Pubblicare insieme `index.html`, `codice/`, `dati/` e `assets/`, mantenendo la struttura. I percorsi si risolvono relativamente ai moduli e funzionano anche sotto `/nome-repository/`.
 
-La cartella pubblicata deve contenere `index.html`, `codice/` e `assets/` allo stesso livello, mantenendo nomi e maiuscole esatti. Caricare tutti questi file nel repository.
+Le route non richiedono riscritture sul server:
 
-L'HTML carica `./codice/stile.css` e `./codice/panino.js`. Lo script risolve manifest e immagini relativamente alla propria posizione: `../assets/ingredienti/`. Questo permette di caricarli anche quando il sito è servito sotto un prefisso come `/nome-repository/`.
+```text
+#/categorie
+#/categorie/panini
+#/panini/il-classico
+#/panini/il-classico-2
+```
 
-Se il repository contiene direttamente il contenuto di `panino-demo`, l'homepage è alla radice del sito. Se invece contiene la cartella `panino-demo` intera, l'homepage si trova sotto `/panino-demo/`, a meno di pubblicare quella cartella come radice tramite il workflow di deploy.
+Se il repository contiene direttamente il contenuto di `panino-demo`, l'homepage è alla radice del sito. Se contiene la cartella intera, l'homepage si trova sotto `/panino-demo/`, salvo configurare quella cartella come radice di pubblicazione.
 
-## Interazione
+## Verifiche
 
-- **Scomponi il panino** separa i sei ingredienti.
-- Selezionare un ingrediente nell'elenco o nell'immagine lo evidenzia e ne mostra la descrizione.
-- **Ricomponi il panino** riporta alla vista intera.
-- I controlli sono utilizzabili da tastiera; la preferenza di sistema per ridurre le animazioni viene rispettata.
+Con Node.js 22 o successivo, senza installare pacchetti:
 
-## Controllare le immagini
+```sh
+npm test
+```
 
-`codice/inspect_png.py` legge dimensioni, limiti del canale alpha e percentuale di pixel completamente trasparenti usando solo la libreria standard Python. Non modifica le immagini. Il risultato della verifica iniziale è in `documentazione/verifica-trasparenza.json`.
+I test verificano indipendenza delle composizioni, aggiunta di prodotti e ingredienti, strati ripetuti, composizioni di lunghezza variabile, validazione dei riferimenti e percorsi compatibili con GitHub Pages.
 
-I PNG mantengono la risoluzione di generazione. Prima della pubblicazione si possono preparare copie WebP o AVIF ottimizzate, conservando i PNG come sorgenti.
-# pub
+I controlli dell'interfaccia usano pulsanti e collegamenti nativi. La navigazione porta il focus sul titolo della vista, le selezioni vengono annunciate e la preferenza di sistema per ridurre le animazioni viene rispettata. I componenti disconnettono gli osservatori quando si cambia vista e ignorano caricamenti immagini terminati dopo la loro rimozione.
+
+## Immagini
+
+Le immagini sono dimostrative, generate con ImageGen, e non raffigurano un prodotto reale della paninoteca. I PNG originali restano separati dal codice. Prompt e verifiche di trasparenza delle precedenti generazioni sono conservati in `documentazione/`.
