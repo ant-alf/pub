@@ -6,13 +6,21 @@ I collegamenti in alto riportano direttamente alle categorie o all'elenco. Sono 
 
 ## Smartphone e scorrimento tra i panini
 
-Nel dettaglio, trascinare orizzontalmente per scorrere tra i prodotti della stessa categoria. Lo scorrimento è nativo: durante il gesto le immagini e le informazioni dei due panini restano visibili e seguono il dito, poi si agganciano al prodotto più vicino. La pagina continua a scorrere normalmente in verticale. Su desktop è disponibile anche il trascinamento con il mouse.
+Nel dettaglio, trascinare orizzontalmente per scorrere tra i prodotti della stessa categoria. Il carosello contiene soltanto le rappresentazioni visive dei panini, sempre scomponibili. Lo scorrimento è nativo: le immagini seguono il dito e si agganciano al prodotto più vicino. Nome, descrizione e lista ingredienti rimangono in un pannello esterno al carosello. La pagina continua a scorrere normalmente in verticale. Su desktop è disponibile anche il trascinamento con il mouse.
 
 Frecce e indicatori permettono di scegliere un altro panino; quando il carosello ha il focus funzionano anche i tasti freccia sinistra/destra. Il nome, il percorso e il link del prodotto si aggiornano a scorrimento concluso, senza ricaricare la vista. Gli swipe sostituiscono il prodotto nell'URL corrente e non aggiungono una voce di cronologia per ogni movimento.
 
 Ogni panino mantiene il proprio stato di scomposizione e la propria selezione finché si resta nella galleria. Le immagini condivise vengono caricate una volta e riutilizzate. Le slide non attive vengono escluse dalla navigazione da tastiera e dagli annunci di accessibilità. La preferenza per ridurre le animazioni viene rispettata.
 
 Su smartphone titoli e spazi sono più compatti, il comando di scomposizione è sotto il panino e i pulsanti hanno un'area adatta al tocco. Non occorre aggiornare la galleria quando si aggiunge un prodotto nei dati.
+
+## Transizione a cascata
+
+Quando inizia un cambio di panino, le lettere e le righe del pannello informativo cadono di pochi pixel, ruotando leggermente e dissolvendosi con ritardi differenti. Al termine dello scorrimento, il contenuto viene sostituito nello stesso frame della selezione del panino: le nuove lettere e righe arrivano dall'alto e si assestano.
+
+Una transizione interrotta riparte dalle posizioni effettivamente visibili. Un contatore di revisione impedisce alle animazioni precedenti di modificare lo stato di una selezione più recente. C'è sempre un solo pannello di informazioni; durante le transizioni i suoi comandi sono temporaneamente disattivati. Un gesto annullato fa rientrare le informazioni del prodotto corrente. Navigando fuori dal dettaglio vengono annullati animazioni, timer e osservatori.
+
+Per modificare durata, ampiezza della caduta, rotazione e ritardi, aggiornare `codice/animazioni/parametri.js`. L'effetto usa Web Animations API; con movimento ridotto o API non disponibile i contenuti vengono sostituiti senza la cascata. I testi vengono segmentati in lettere per la sola resa visiva: le tecnologie assistive continuano a leggere frasi intere.
 
 ## Struttura
 
@@ -32,11 +40,17 @@ panino-demo/
 │   ├── componenti/
 │   │   ├── dom.js                # Elementi comuni
 │   │   ├── menu.js               # Categorie, schede prodotto e percorso
-│   │   ├── prodotto.js           # Dettaglio interattivo riutilizzabile
+│   │   ├── visuale.js            # Stato e scomposizione del panino nel carosello
+│   │   ├── informazioni.js       # Nome, descrizione e lista ingredienti esterni
+│   │   ├── testo.js              # Testo accessibile con lettere animabili
 │   │   ├── galleria.js           # Carosello e stato dei prodotti durante lo swipe
 │   │   ├── scorrimento.js        # Calcolo dell'aggancio e soglie del trascinamento
 │   │   ├── strati.js             # Immagini e strati per schede e dettaglio
 │   │   └── geometria.js          # Posizionamento di un numero qualsiasi di strati
+│   ├── animazioni/
+│   │   ├── parametri.js          # Durate e variazioni delle traiettorie
+│   │   ├── cascata.js            # Esecuzione e interruzione degli effetti
+│   │   └── transizione.js        # Coordinamento e protezione dai cambi obsoleti
 │   └── inspect_png.py            # Ispezione dei PNG, senza modificarli
 ├── test/                         # Test del catalogo, dei percorsi e dello swipe
 └── documentazione/               # Prompt e verifiche precedenti
@@ -123,7 +137,7 @@ Con Node.js 22 o successivo, senza installare pacchetti:
 npm test
 ```
 
-I test verificano indipendenza delle composizioni, aggiunta di prodotti e ingredienti, strati ripetuti, composizioni di lunghezza variabile, validazione dei riferimenti e percorsi compatibili con GitHub Pages.
+I test verificano indipendenza delle composizioni, aggiunta di prodotti e ingredienti, strati ripetuti, composizioni di lunghezza variabile, validazione dei riferimenti, percorsi compatibili con GitHub Pages, soglie dello swipe, transizioni interrotte, cambi consecutivi e movimento ridotto.
 
 I controlli dell'interfaccia usano pulsanti e collegamenti nativi. La navigazione porta il focus sul titolo della vista, le selezioni vengono annunciate e la preferenza di sistema per ridurre le animazioni viene rispettata. I componenti disconnettono gli osservatori quando si cambia vista e ignorano caricamenti immagini terminati dopo la loro rimozione.
 
