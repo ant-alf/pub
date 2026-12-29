@@ -74,7 +74,7 @@ L'`id` dello strato deve essere univoco **all'interno del panino**. È distinto 
 
 La vista scomposta ricava automaticamente altezza e distanza tra gli strati dalle immagini. Il numero di ingredienti non è fissato nel codice.
 
-Per un nuovo ingrediente, salvare la sua immagine in `assets/ingredienti/`, aggiungere il relativo oggetto al catalogo e referenziarlo nel panino desiderato. Le immagini di bacon e uovo già presenti restano disponibili come file: per usarle, aggiungere prima le loro definizioni al catalogo.
+Per un nuovo ingrediente, salvare la sua immagine in `assets/ingredienti/`, aggiungere il relativo oggetto al catalogo e referenziarlo nel panino desiderato. Bacon e uovo all’occhio di bue sono già disponibili con gli ID `bacon` e `uovo-occhio-di-bue` e possono essere inseriti direttamente nelle composizioni dei panini.
 
 Le definizioni nel catalogo sono comuni a tutti i prodotti che le referenziano: cambiare il nome o l'immagine del cheddar nel catalogo aggiorna tutte le sue occorrenze. Per una variante esclusiva, aggiungere un nuovo ingrediente con un altro ID. Le composizioni dei singoli panini sono invece sempre indipendenti. Il caricatore rende i dati originali immutabili e fornisce a ogni componente una copia della composizione risolta.
 

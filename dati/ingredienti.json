@@ -55,6 +55,28 @@
     "stackAdvance": 56
   },
   {
+    "id": "bacon",
+    "name": "Bacon croccante",
+    "description": "Due fette di bacon rosolato, con bordi croccanti e striature dorate.",
+    "filename": "bacon.png",
+    "width": 1536,
+    "height": 1024,
+    "bounds": [64, 331, 1473, 745],
+    "displayWidth": 340,
+    "stackAdvance": 24
+  },
+  {
+    "id": "uovo-occhio-di-bue",
+    "name": "Uovo all’occhio di bue",
+    "description": "Un uovo all’occhio di bue, con tuorlo dorato e albume dai bordi leggermente croccanti.",
+    "filename": "uovo-occhio-di-bue.png",
+    "width": 1536,
+    "height": 1024,
+    "bounds": [44, 280, 1491, 817],
+    "displayWidth": 340,
+    "stackAdvance": 38
+  },
+  {
     "id": "pane-inferiore",
     "name": "Base di brioche",
     "description": "La mollica porosa e leggermente tostata sulla base del panino.",

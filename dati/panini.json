@@ -5,24 +5,24 @@
     "name": "Il Classico",
     "description": "Brioche al sesamo, manzo alla griglia, cheddar e verdure fresche.",
     "ingredients": [
-      { "id": "calotta", "ingredientId": "pane-superiore" },
-      { "id": "foglia", "ingredientId": "lattuga" },
+       { "id": "calotta", "ingredientId": "pane-superiore" },
       { "id": "fette", "ingredientId": "pomodoro" },
+      { "id": "foglia", "ingredientId": "lattuga" },
       { "id": "formaggio", "ingredientId": "cheddar" },
       { "id": "hamburger", "ingredientId": "manzo" },
       { "id": "base", "ingredientId": "pane-inferiore" }
     ]
   },
   {
-    "id": "il-classico-2",
+    "id": "americano",
     "categoryId": "panini",
-    "name": "Il Classico 2",
+    "name": "L'americano",
     "description": "Brioche al sesamo, manzo alla griglia, cheddar e verdure fresche.",
     "ingredients": [
       { "id": "calotta", "ingredientId": "pane-superiore" },
       { "id": "foglia", "ingredientId": "lattuga" },
-      { "id": "fette", "ingredientId": "pomodoro" },
-      { "id": "formaggio", "ingredientId": "cheddar" },
+      { "id": "bacon", "ingredientId": "bacon" },
+      { "id": "uovo", "ingredientId": "uovo-occhio-di-bue" },
       { "id": "hamburger", "ingredientId": "manzo" },
       { "id": "base", "ingredientId": "pane-inferiore" }
     ]
