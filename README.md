@@ -1,8 +1,18 @@
 # Menù interattivo
 
-La pagina iniziale mostra le categorie. **Panini** apre l'elenco di **Il Classico** e **Il Classico 2**. I due prodotti hanno inizialmente la stessa composizione, ma ID, oggetti e liste di strati indipendenti. Ogni dettaglio permette di scomporre il panino, selezionare un ingrediente e ricomporlo.
+La pagina iniziale mostra le categorie. **Panini** apre l'elenco dei prodotti definiti nei dati, attualmente **Il Classico** e **L'americano**. Ogni prodotto ha ID, oggetto e lista di strati indipendenti. Ogni dettaglio permette di scomporre il panino, selezionare un ingrediente e ricomporlo.
 
-I collegamenti in alto riportano direttamente alle categorie o all'elenco. Sono supportati anche avanti/indietro del browser e i link diretti ai prodotti. Entrando in un prodotto, il suo stato di visualizzazione riparte dalla vista intera.
+I collegamenti in alto riportano direttamente alle categorie o all'elenco. Sono supportati anche avanti/indietro del browser e i link diretti ai prodotti. Aprendo il dettaglio dall'elenco, la visualizzazione riparte dalla vista intera.
+
+## Smartphone e scorrimento tra i panini
+
+Nel dettaglio, trascinare orizzontalmente per scorrere tra i prodotti della stessa categoria. Lo scorrimento è nativo: durante il gesto le immagini e le informazioni dei due panini restano visibili e seguono il dito, poi si agganciano al prodotto più vicino. La pagina continua a scorrere normalmente in verticale. Su desktop è disponibile anche il trascinamento con il mouse.
+
+Frecce e indicatori permettono di scegliere un altro panino; quando il carosello ha il focus funzionano anche i tasti freccia sinistra/destra. Il nome, il percorso e il link del prodotto si aggiornano a scorrimento concluso, senza ricaricare la vista. Gli swipe sostituiscono il prodotto nell'URL corrente e non aggiungono una voce di cronologia per ogni movimento.
+
+Ogni panino mantiene il proprio stato di scomposizione e la propria selezione finché si resta nella galleria. Le immagini condivise vengono caricate una volta e riutilizzate. Le slide non attive vengono escluse dalla navigazione da tastiera e dagli annunci di accessibilità. La preferenza per ridurre le animazioni viene rispettata.
+
+Su smartphone titoli e spazi sono più compatti, il comando di scomposizione è sotto il panino e i pulsanti hanno un'area adatta al tocco. Non occorre aggiornare la galleria quando si aggiunge un prodotto nei dati.
 
 ## Struttura
 
@@ -23,10 +33,12 @@ panino-demo/
 │   │   ├── dom.js                # Elementi comuni
 │   │   ├── menu.js               # Categorie, schede prodotto e percorso
 │   │   ├── prodotto.js           # Dettaglio interattivo riutilizzabile
+│   │   ├── galleria.js           # Carosello e stato dei prodotti durante lo swipe
+│   │   ├── scorrimento.js        # Calcolo dell'aggancio e soglie del trascinamento
 │   │   ├── strati.js             # Immagini e strati per schede e dettaglio
 │   │   └── geometria.js          # Posizionamento di un numero qualsiasi di strati
 │   └── inspect_png.py            # Ispezione dei PNG, senza modificarli
-├── test/catalogo.test.js
+├── test/                         # Test del catalogo, dei percorsi e dello swipe
 └── documentazione/               # Prompt e verifiche precedenti
 ```
 
@@ -98,7 +110,7 @@ Le route non richiedono riscritture sul server:
 #/categorie
 #/categorie/panini
 #/panini/il-classico
-#/panini/il-classico-2
+#/panini/americano
 ```
 
 Se il repository contiene direttamente il contenuto di `panino-demo`, l'homepage è alla radice del sito. Se contiene la cartella intera, l'homepage si trova sotto `/panino-demo/`, salvo configurare quella cartella come radice di pubblicazione.

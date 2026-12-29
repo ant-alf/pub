@@ -11,12 +11,11 @@ async function fixture() {
   return {categories, ingredients, products};
 }
 
-test('il menù reale contiene due prodotti distinti con la stessa composizione iniziale', async () => {
+test('il menù reale contiene prodotti con ID e composizioni indipendenti', async () => {
   const catalog = createCatalog(await fixture());
   const products = catalog.productsIn('panini');
   assert.equal(products.length, 2);
   assert.notEqual(products[0].id, products[1].id);
-  assert.deepEqual(products[0].ingredients, products[1].ingredients);
   assert.notEqual(products[0].ingredients, products[1].ingredients);
   for (const product of products) {
     for (const layer of catalog.resolveProduct(product.id).layers) await access(new URL(layer.imageUrl));

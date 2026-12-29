@@ -2,7 +2,7 @@ import {loadCatalog} from './catalogo.js';
 import {parseRoute, routes} from './navigazione.js';
 import {element, button, heading} from './componenti/dom.js';
 import {createCategoryView, createProductList, renderBreadcrumb} from './componenti/menu.js';
-import {createProductView} from './componenti/prodotto.js';
+import {createProductGallery} from './componenti/galleria.js';
 
 const app = document.getElementById('app');
 const breadcrumb = document.getElementById('breadcrumb');
@@ -27,7 +27,14 @@ function showRoute(moveFocus = false) {
   } else if (route.view === 'product' && catalog.product(route.id)) {
     const product = catalog.resolveProduct(route.id);
     const category = catalog.category(product.categoryId);
-    currentView = createProductView(product);
+    const products = catalog.productsIn(product.categoryId).map(item => catalog.resolveProduct(item.id));
+    currentView = createProductGallery(products, product.id, selected => {
+      // Keep the gallery mounted while swiping; direct links still reflect the active product.
+      history.replaceState(history.state, '', routes.product(selected.id));
+      document.title = `${selected.name} — Ingredienti da scoprire`;
+      renderBreadcrumb(breadcrumb, [{name: 'Categorie', href: routes.home()},
+        {name: category.name, href: routes.category(category.id)}, {name: selected.name}]);
+    });
     title = product.name;
     crumbs = [{name: 'Categorie', href: routes.home()},
       {name: category.name, href: routes.category(category.id)}, {name: product.name}];
@@ -45,7 +52,8 @@ function showRoute(moveFocus = false) {
   document.title = `${title} — Ingredienti da scoprire`;
   if (moveFocus) {
     window.scrollTo({top: 0, behavior: 'instant'});
-    currentView.node.querySelector('h1')?.focus({preventScroll: true});
+    if (currentView.focus) currentView.focus();
+    else currentView.node.querySelector('h1')?.focus({preventScroll: true});
   }
 }
 
