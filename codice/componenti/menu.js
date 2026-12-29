@@ -29,7 +29,7 @@ function createCard({name, description, eyebrow, action, onClick, product}) {
 
 export function createCategoryView(catalog, navigate) {
   const node = element('section', 'category-view');
-  node.append(heading('Ciao Marta', "Clicca nella sezione panini del menù (l'unica disponibile), e scegli il tuo panino"));
+  node.append(heading('Esempio per POMPEI-CENTRALE', "Clicca nella sezione panini del menù (l'unica disponibile), e scegli il tuo panino"));
   node.append(element('p', 'section-label', 'Scegli una categoria'));
   const grid = element('div', 'menu-grid category-grid');
   const cards = catalog.categories.map(category => {
