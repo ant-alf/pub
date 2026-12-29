@@ -17,7 +17,7 @@
     "id": "americano",
     "categoryId": "panini",
     "name": "L'americano",
-    "description": "Brioche al sesamo, manzo alla griglia, cheddar e verdure fresche.",
+    "description": "Brioche al sesamo, manzo alla griglia, Uova e bacon con verdure fresche.",
     "ingredients": [
       { "id": "calotta", "ingredientId": "pane-superiore" },
       { "id": "foglia", "ingredientId": "lattuga" },
